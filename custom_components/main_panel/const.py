@@ -31,9 +31,10 @@ UNIQUE_ID = "main_panel"
 # HA to sensor.main_panel_meter_*. Point these at your own meter's entities.
 #
 # Raw per-phase real power, straight from the Shelly. The CT clamps on this
-# meter read low by a fixed ratio, so the power sensors multiply by
-# CT_CLAMP_CORRECTION_FACTOR. Set it to 1 if your clamps are configured
-# correctly (or work out your own ratio against a known load).
+# meter read low by a fixed ratio, so real power, apparent power and energy
+# are all multiplied by CT_CLAMP_CORRECTION_FACTOR (power factor isn't
+# affected). Set it to 1 if your clamps are configured correctly (or work out
+# your own ratio against a known load).
 SRC_L1_POWER_RAW = "sensor.main_panel_meter_l1_power"
 SRC_L2_POWER_RAW = "sensor.main_panel_meter_l2_power"
 CT_CLAMP_CORRECTION_FACTOR = 12

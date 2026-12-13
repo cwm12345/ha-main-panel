@@ -49,14 +49,22 @@ total/phase-A/phase-B power (W), phase-A/phase-B/total apparent power
 (°F), phase-A/phase-B energy (kWh), and total energy (kWh,
 `total_increasing`).
 
-- **Power** is the Shelly's raw per-phase reading times
-  `CT_CLAMP_CORRECTION_FACTOR` (12 here: this meter's CT clamps read low by a
-  fixed ratio). Use 1 if yours are set up correctly.
+- **Power, apparent power and energy** are the Shelly's raw per-phase
+  readings times `CT_CLAMP_CORRECTION_FACTOR` (12 here: this meter's CT
+  clamps read low by a fixed ratio). Use 1 if yours are set up correctly.
+  Power factor is a ratio, so it isn't scaled.
 - **Energy** comes from the Shelly's own hardware energy counters, which the
-  `shelly` integration disables by default; enable them. Total energy sums
-  the two phases, and uses `RestoreEntity` so the running total carries
-  across restarts. (Earlier versions estimated energy by integrating power
-  over time; the hardware counters are more accurate.)
+  `shelly` integration disables by default; enable them. Total energy is the
+  two phase counters summed and scaled. The counters run from install and
+  survive restarts, so there's no restored state or offset to drift.
+- **Unavailable, never zero.** If a source entity is missing or unavailable
+  (meter offline, `shelly` not loaded yet at startup), the sensors that need
+  it go unavailable instead of reporting 0.
+
+Upgrading from 0.2.x: energy and apparent power jump ×12 to their correct
+values, and the total-energy history before the upgrade isn't comparable.
+Clear or adjust that sensor's long-term statistics if you use it in the
+Energy dashboard.
 
 Formulas and source entity_ids are in `const.py`.
 
