@@ -1,6 +1,9 @@
 {
   "domain": "main_panel",
   "name": "Main Panel",
+  "categories": [
+    "energy.meters_monitoring"
+  ],
   "codeowners": [],
   "config_flow": true,
   "documentation": "https://github.com/cwm12345/ha-main-panel",
